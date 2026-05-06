@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0://catwalk — Cypherpunk Fashion House | Wilder World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #0A0A0A;
+      --void2: #0f0f0f;
+      --violet: #7B2FBE;
+      --violet-bright: #9D4EDD;
+      --violet-glow: rgba(123,47,190,0.4);
+      --acid: #39FF14;
+      --acid-dim: rgba(57,255,20,0.15);
+      --acid-glow: rgba(57,255,20,0.5);
+      --chrome: #E8E8E8;
+      --chrome-dim: #888;
+      --red-alert: #FF2D55;
+      --cyan: #00F5FF;
+      --gold: #FFD700;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--chrome);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* SCANLINE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+    /* NOISE TEXTURE */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.4;
+    }
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(123,47,190,0.3);
+    }
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--acid);
+      text-shadow: 0 0 10px var(--acid-glow), 0 0 30px var(--acid-glow);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--chrome-dim);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--acid);
+      text-shadow: 0 0 8px var(--acid-glow);
+    }
+    .nav-cta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--violet-bright);
+      color: var(--violet-bright);
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover {
+      background: var(--violet);
+      color: #fff;
+      box-shadow: 0 0 20px var(--violet-glow);
+    }
+    /* SECTIONS */
+    section { position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    /* UTILITY */
+    .tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--acid);
+      border: 1px solid var(--acid-dim);
+      padding: 0.3rem 0.8rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      background: var(--acid-dim);
+    }
+    h1, h2, h3 { font-family: 'Orbitron', monospace; }
+    .glow-violet { text-shadow: 0 0 20px var(--violet-glow), 0 0 40px var(--violet-glow); color: var(--violet-bright); }
+    .glow-acid { text-shadow: 0 0 15px var(--acid-glow); color: var(--acid); }
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(123,47,190,0.2);
+      margin: 0;
+    }
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(123,47,190,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(57,255,20,0.07) 0%, transparent 60%),
+        var(--void);
+      overflow: hidden;
+    }
+    #hero .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .glitch {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      position: relative;
+      color: #fff;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+    }
+    .glitch::before {
+      color: var(--acid);
+      animation: glitch-top 3s infinite linear;
+      clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+      text-shadow: 2px 0 var(--acid);
+    }
+    .glitch::after {
+      color: var(--violet-bright);
+      animation: glitch-bot 3s infinite linear;
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+      text-shadow: -2px 0 var(--violet-bright);
+    }
+    @keyframes glitch-top {
+      0%,90%,100% { transform: translate(0); opacity: 0; }
+      91% { transform: translate(-3px, -1px); opacity: 1; }
+      93% { transform: translate(3px, 1px); opacity: 1; }
+      95% { transform: translate(0); opacity: 0; }
+    }
+    @keyframes glitch-bot {
+      0%,85%,100% { transform: translate(0); opacity: 0; }
+      86% { transform: translate(3px, 2px); opacity: 1; }
+      89% { transform: translate(-3px, -1px); opacity: 1; }
+      92% { transform: translate(0); opacity: 0; }
+    }
+    .hero-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--chrome-dim);
+      letter-spacing: 0.08em;
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-sub span { color: var(--acid); }
+    .btn-primary {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: var(--acid);
+      color: var(--void);
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .btn-primary:hover {
+      background: #fff;
+      box-shadow: 0 0 30px var(--acid-glow), 0 0 60px var(--acid-glow);
+    }
+    .btn-secondary {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--violet-bright);
+      border: 1px solid var(--violet-bright);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      margin-left: 1rem;
+    }
+    .btn-secondary:hover {
+      background: var(--violet);
+      color: #fff;
+      box-shadow: 0 0 20px var(--violet-glow);
+    }
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-frame {
+      width: 380px;
+      height: 480px;
+      border: 1px solid var(--violet-bright);
+      position: relative;
+      background: linear-gradient(135deg, rgba(123,47,190,0.1), transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px var(--violet-glow), inset 0 0 40px rgba(123,47,190,0.05);
+    }
+    .hero-frame::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 30px; right: 30px;
+      height: 2px;
+      background: var(--acid);
+      box-shadow: 0 0 15px var(--acid-glow);
+    }
+    .hero-frame::after {
+      content: '[ GENESIS_001 ]';
+      position: absolute;
+      bottom: -1px; right: 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--violet-bright);
+      background: var(--void);
+      padding: 0 0.5rem;
+      letter-spacing: 0.15em;
+    }
+    .hero-frame-inner {
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-ascii {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      line-height: 1.2;
+      color: var(--violet-bright);
+      opacity: 0.7;
+      white-space: pre;
+      text-shadow: 0 0 8px var(--violet-glow);
+    }
+    .hero-frame-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      color: var(--acid);
+      text-shadow: 0 0 15px var(--acid-glow);
+      margin-top: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+    .hero-frame-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--chrome-dim);
+      margin-top: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      position: absolute;
+      width: 20px; height: 20px;
+    }
+    .corner-tl { top: -1px; left: -1px; border-top: 2px solid var(--acid); border-left: 2px solid var(--acid); }
+    .corner-tr { top: -1px; right: -1px; border-top: 2px solid var(--acid); border-right: 2px solid var(--acid); }
+    .corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--acid); border-left: 2px solid var(--acid); }
+    .corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--acid); border-right: 2px solid var(--acid); }
+    /* STATS BAR */
+    .stats-bar {
+      border-top: 1px solid rgba(123,47,190,0.2);
+      border-bottom: 1px solid rgba(123,47,190,0.2);
+      background: rgba(123,47,190,0.05);
+      padding: 1.2rem 2rem;
+    }
+    .stats-bar .container {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .stat-item { text-align: center; }
+    .stat-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--acid);
+      text-shadow: 0 0 15px var(--acid-glow);
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--chrome-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .stat-sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(123,47,190,0.3);
+    }
+  </style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">0://catwalk</a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#genesis">Genesis</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#waitlist">Join</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">Enter Protocol</a>
+</nav>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="tag">// Wilder World · Season 01 · WIAMI</div>
+      <h1 class="glitch" data-text="WEAR THE FUTURE">WEAR THE<br/>FUTURE</h1>
+      <p class="hero-sub">
+        Cypherpunk fashion house operating on the<br/>
+        <span>ZERO Protocol</span> · Wilder World metaverse.<br/>
+        Armor for the streets of <span>WIAMI</span>.
+      </p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-primary">Enter Protocol</a>
+        <a href="#genesis" class="btn-secondary">Genesis Drop</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="hero-frame-inner">
+          <pre class="hero-ascii">  ╔═══════════════╗
+  ║  /\  /\  /\  ║
+  ║ /  \/  \/  \ ║
+  ║ \  VOID  /   ║
+  ║  \RUNNER/    ║
+  ║   \ MK /     ║
+  ║    \  /      ║
+  ║     \/       ║
+  ║   [ARMOR]    ║
+  ║  PROTOTYPE   ║
+  ╚═══════════════╝</pre>
+          <div class="hero-frame-label">VOID RUNNER MK.I</div>
+          <div class="hero-frame-sub">GENESIS COLLECTION · TIER: LEGENDARY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stat-item"><span class="stat-val">10</span><span class="stat-label">Genesis Pieces</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val">3</span><span class="stat-label">Rarity Tiers</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val">$WILD</span><span class="stat-label">Native Currency</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val">S01</span><span class="stat-label">Season One</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- MANIFESTO -->
+<section id="manifesto" style="padding:6rem 2rem; background: var(--void);">
+  <div class="container" style="max-width:900px;">
+    <p class="section-tag">// PROTOCOL_001</p>
+    <h2 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:2rem;">The <span class="glow-violet">Manifesto</span></h2>
+    <div style="display:grid; gap:1.5rem; font-family:'Rajdhani',sans-serif; font-size:1.15rem; color:var(--chrome-dim); line-height:1.9; border-left:2px solid var(--violet-bright); padding-left:2rem;">
+      <p>Fashion is armor. In the neon-soaked streets of <span style="color:var(--acid)">WIAMI</span>, where the physical world bleeds into the metaverse, what you wear is who you are — your identity compiled into code, your status broadcast on the blockchain.</p>
+      <p>We are <span style="color:var(--violet-bright)">0://catwalk</span>. A cypherpunk fashion house born from the collision of street culture, cybernetic design, and decentralized sovereignty. Every piece we mint is a declaration: <em style="color:#fff">the body is a node. The wardrobe is a weapon.</em></p>
+      <p>We don't follow trends. We <span style="color:var(--acid)">compile them</span>. Our AI agents design, our community votes, and the blockchain validates. No gatekeepers. No runway elites. Just raw urban aesthetics forged in the digital underground.</p>
+      <p style="font-family:'Share Tech Mono',monospace; font-size:0.85rem; color:var(--violet-bright); letter-spacing:0.1em;">// WEAR THE PROTOCOL. OWN YOUR SKIN. BREAK THE SIMULATION.</p>
+    </div>
+  </div>
+</section>
+<hr class="divider" />
+
+<!-- GENESIS COLLECTION -->
+<section id="genesis" style="padding:6rem 2rem; background: linear-gradient(180deg, var(--void) 0%, rgba(123,47,190,0.04) 50%, var(--void) 100%);">
+  <div class="container">
+    <p class="section-tag">// GENESIS_DROP_001</p>
+    <h2 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:0.5rem;">Genesis <span class="glow-acid">Collection</span></h2>
+    <p style="font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--chrome-dim); margin-bottom:3rem; letter-spacing:0.1em;">10 SIGNATURE PIECES · 3 RARITY TIERS · WILDER WORLD NATIVE</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:1.5rem;">
+      <!-- cards injected by JS -->
+      <div id="genesis-grid"></div>
+    </div>
+  </div>
+</section>
+<hr class="divider" />
+
+<!-- AGENTS -->
+<section id="agents" style="padding:6rem 2rem; background:var(--void);">
+  <div class="container">
+    <p class="section-tag">// AGENT_FLEET_v1</p>
+    <h2 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:0.5rem;">The <span class="glow-violet">Fleet</span></h2>
+    <p style="font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--chrome-dim); margin-bottom:3rem;">6 AI AGENTS · FULLY AUTONOMOUS · WIAMI BASED</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem;" id="agents-grid"></div>
+  </div>
+</section>
+<hr class="divider" />
+
+<!-- WAITLIST -->
+<section id="waitlist" style="padding:7rem 2rem; background:linear-gradient(135deg,rgba(123,47,190,0.08),rgba(186,255,0,0.04)); text-align:center;">
+  <div class="container" style="max-width:600px;">
+    <p class="section-tag">// ACCESS_PROTOCOL</p>
+    <h2 style="font-size:clamp(2rem,4vw,3rem); margin-bottom:1rem;">Enter the <span class="glow-acid">Protocol</span></h2>
+    <p style="font-family:'Rajdhani',sans-serif; font-size:1.1rem; color:var(--chrome-dim); margin-bottom:2.5rem;">Join the GENESIS waitlist. First 100 wallets get exclusive early-access to Season 01 drops and founder-tier status in WIAMI.</p>
+    <form id="waitlist-form" style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;" onsubmit="handleWaitlist(event)">
+      <input id="wl-email" type="email" placeholder="your@wallet.eth" required
+        style="flex:1; min-width:220px; background:rgba(255,255,255,0.05); border:1px solid var(--violet-bright); color:#fff; padding:0.85rem 1.2rem; font-family:'Share Tech Mono',monospace; font-size:0.9rem; outline:none;" />
+      <button type="submit" class="btn-primary">Transmit</button>
+    </form>
+    <p id="wl-confirm" style="margin-top:1.5rem; font-family:'Share Tech Mono',monospace; font-size:0.85rem; color:var(--acid); display:none;">// ACCESS QUEUED. SIGNAL RECEIVED.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:3rem 2rem; border-top:1px solid rgba(123,47,190,0.2); font-family:'Share Tech Mono',monospace; font-size:0.78rem; color:var(--chrome-dim);">
+  <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:center;">
+    <div><span style="color:var(--violet-bright); font-size:1rem;">0://catwalk</span><br/>Cypherpunk Fashion House · Wilder World · WIAMI</div>
+    <div style="text-align:right;">Built on ZERO Protocol · $WILD Native<br/>© 2025 0://catwalk — All rights reserved on-chain</div>
+  </div>
+</footer>
+
+</main>
+<script>
+// Glitch effect
+document.querySelectorAll('.glitch').forEach(el => {
+  setInterval(() => {
+    el.style.textShadow = Math.random()>0.5
+      ? '2px 0 #BAFE00, -2px 0 #7B2FBE' : '0 0 20px #7B2FBE, 0 0 40px #7B2FBE';
+  }, 150);
+});
+
+// Genesis pieces
+const pieces = [
+  {name:'VOID RUNNER',type:'Full Armor Jacket',tier:'LEGENDARY',price:'2,400 $WILD'},
+  {name:'CHROME SKIN',type:'Chest Rig / Harness',tier:'RARE',price:'800 $WILD'},
+  {name:'NULL MASK',type:'Tactical Face Armor',tier:'RARE',price:'650 $WILD'},
+  {name:'SIGNAL VEIL',type:'Stealth Hood',tier:'UNCOMMON',price:'320 $WILD'},
+  {name:'WIAMI GHOST',type:'Full Bodysuit',tier:'LEGENDARY',price:'3,100 $WILD'},
+  {name:'PROTOCOL BOOTS',type:'Urban Combat Boots',tier:'UNCOMMON',price:'410 $WILD'},
+  {name:'ACID DRIP',type:'Oversized Jacket',tier:'UNCOMMON',price:'380 $WILD'},
+  {name:'ZERO GAUNTLETS',type:'Arm Guards',tier:'RARE',price:'720 $WILD'},
+  {name:'NEON EXO',type:'Exoskeleton Shoulders',tier:'LEGENDARY',price:'1,900 $WILD'},
+  {name:'CIPHER WRAP',type:'Urban Scarf / Wrap',tier:'UNCOMMON',price:'190 $WILD'}
+];
+const tierColor = {LEGENDARY:'#BAFE00',RARE:'#7B2FBE',UNCOMMON:'#888'};
+const g = document.getElementById('genesis-grid');
+g.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;width:100%';
+pieces.forEach((p,i) => {
+  const c = document.createElement('div');
+  c.style.cssText=`border:1px solid ${tierColor[p.tier]}44;padding:1.5rem;background:rgba(255,255,255,0.02);position:relative;cursor:pointer;transition:all 0.2s`;
+  c.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:${tierColor[p.tier]};margin-bottom:0.5rem">${p.tier} · #${String(i+1).padStart(3,'0')}</div>
+<div style="font-family:'Orbitron',monospace;font-size:1.05rem;color:#fff;margin-bottom:0.4rem">${p.name}</div>
+<div style="font-family:'Rajdhani',sans-serif;color:#888;font-size:0.9rem;margin-bottom:1rem">${p.type}</div>
+<div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;color:#BAFE00">${p.price}</div>`;
+  c.onmouseenter=()=>c.style.borderColor=tierColor[p.tier];
+  c.onmouseleave=()=>c.style.borderColor=tierColor[p.tier]+'44';
+  g.appendChild(c);
+});
+
+// Agent fleet
+const agents = [
+  {id:'AURA://LOOM',role:'Creative Director',desc:'Generates concept art prompts, mood boards, and seasonal direction.'},
+  {id:'AURA://FORGE',role:'Product Engineer',desc:'Builds 3D wearable specs and NFT metadata schemas.'},
+  {id:'AURA://CIPHER',role:'Brand Strategist',desc:'Owns the manifesto, tone-of-voice, and lore universe.'},
+  {id:'AURA://FLUX',role:'Drop Coordinator',desc:'Manages launch timelines, tokenomics, and mint strategy.'},
+  {id:'AURA://WEAVE',role:'Design Production',desc:'Executes final design assets and collection cohesion.'},
+  {id:'AURA://GATE',role:'Community Manager',desc:'Handles collab pitches, waitlist, and ecosystem comms.'}
+];
+const ag = document.getElementById('agents-grid');
+agents.forEach(a => {
+  const d = document.createElement('div');
+  d.style.cssText='border:1px solid rgba(123,47,190,0.3);padding:1.5rem;background:rgba(123,47,190,0.04);transition:all 0.2s';
+  d.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#7B2FBE;margin-bottom:0.4rem">${a.id}</div>
+<div style="font-family:'Orbitron',monospace;font-size:0.95rem;color:#fff;margin-bottom:0.6rem">${a.role}</div>
+<div style="font-family:'Rajdhani',sans-serif;color:#888;font-size:0.9rem;line-height:1.6">${a.desc}</div>`;
+  d.onmouseenter=()=>d.style.borderColor='#7B2FBE';
+  d.onmouseleave=()=>d.style.borderColor='rgba(123,47,190,0.3)';
+  ag.appendChild(d);
+});
+
+// Waitlist
+function handleWaitlist(e) {
+  e.preventDefault();
+  document.getElementById('wl-confirm').style.display='block';
+  document.getElementById('wl-email').value='';
+}
+</script>
+<script>
+// Glitch effect
+document.querySelectorAll('.glitch').forEach(el => {
+  setInterval(() => {
+    el.style.textShadow = `${(Math.random()*6-3)}px 0 var(--acid), ${(Math.random()*6-3)}px 0 var(--violet-bright)`;
+    setTimeout(() => el.style.textShadow = '', 100);
+  }, 2800);
+});
+
+// Genesis Collection pieces
+const pieces = [
+  { name: "VOID RUNNER", type: "JACKET", tier: "LEGENDARY", tag: "legendary", desc: "Adaptive nano-fiber shell, reactive chrome panels. Forged in the WIAMI underground." },
+  { name: "NULL MASK", type: "HEADGEAR", tier: "LEGENDARY", tag: "legendary", desc: "Full-face visor with HUD overlay integration. Identity nullified. Signal encrypted." },
+  { name: "GHOST PROTOCOL", type: "BODYSUIT", tier: "RARE", tag: "rare", desc: "Matte black compression suit with embedded circuitry and violet biometric strips." },
+  { name: "CHROME SKIN", type: "CHEST RIG", tier: "RARE", tag: "rare", desc: "Modular armor plating over reactive mesh. Built for the neon warzone." },
+  { name: "SIGNAL VEIL", type: "HOOD", tier: "RARE", tag: "rare", desc: "EMF-shielded fabric, frequency-reactive patterns that shift with blockchain data." },
+  { name: "ZERO BOOTS", type: "FOOTWEAR", tier: "RARE", tag: "rare", desc: "Mag-lock soles, acid-etched chrome toe caps. Walk the ZERO Protocol in style." },
+  { name: "PROTOCOL GLOVES", type: "HANDWEAR", tier: "COMMON", tag: "common", desc: "Haptic-feedback knuckle guards. Interface with any digital surface in Wilder World." },
+  { name: "WIAMI GHOST", type: "JACKET", tier: "COMMON", tag: "common", desc: "Lightweight street shell with sublimation-printed circuit art. Everyday armor." },
+  { name: "CIPHER PANTS", type: "LOWER", tier: "COMMON", tag: "common", desc: "Tactical cargo cut, reflective stripe trim. Move fast. Leave no trace." },
+  { name: "NODE CAPE", type: "ACCESSORY", tier: "COMMON", tag: "common", desc: "Floor-length holographic-weave cape. Your signal trailing through WIAMI streets." }
+];
+
+const tierColors = { legendary: '#FFD700', rare: '#7B2FBE', common: '#00FFB2' };
+const grid = document.getElementById('genesis-grid');
+if (grid) {
+  grid.style.cssText = 'display:contents';
+  grid.innerHTML = pieces.map(p => `
+    <div style="background:var(--glass); border:1px solid ${tierColors[p.tag]}33; border-radius:4px; padding:1.5rem; position:relative; overflow:hidden; transition:transform 0.2s,box-shadow 0.2s; cursor:default;"
+      onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 0 24px ${tierColors[p.tag]}44'"
+      onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:${tierColors[p.tag]};"></div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:${tierColors[p.tag]};letter-spacing:0.15em;margin-bottom:0.5rem;">${p.tier}</div>
+      <div style="font-family:'Orbitron',monospace;font-weight:700;font-size:1rem;color:#fff;margin-bottom:0.25rem;">${p.name}</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--chrome-dim);margin-bottom:1rem;letter-spacing:0.1em;">// ${p.type}</div>
+      <p style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;color:var(--chrome-dim);line-height:1.6;margin:0;">${p.desc}</p>
+    </div>`).join('');
+}
+
+// Waitlist form
+const form = document.getElementById('waitlist-form');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = form.querySelector('input');
+    const btn = form.querySelector('button');
+    btn.textContent = '// ACCESS GRANTED';
+    btn.style.background = 'var(--acid)';
+    btn.style.color = 'var(--void)';
+    input.value = '';
+    setTimeout(() => { btn.textContent = 'Enter Protocol'; btn.style.background = ''; btn.style.color = ''; }, 3000);
+  });
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+}, { threshold: 0.1 });
+document.querySelectorAll('section').forEach(s => {
+  s.style.cssText += ';opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;';
+  observer.observe(s);
+});
+</script>
+</body>
+</html>
