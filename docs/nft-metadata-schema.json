@@ -1,0 +1,79 @@
+{
+  "_schema": "0://catwalk NFT Metadata Schema v1.0",
+  "_protocol": "ZERO Protocol · Wilder World",
+  "_season": "GENESIS — Season 01",
+
+  "example_item": {
+    "name": "VOID RUNNER JACKET — #001",
+    "description": "Matte black thermweave shell. Reactive piping in acid green. Built for WIAMI's neon-drenched back alleys. GENESIS tier. No restock. No regret.",
+    "image": "ipfs://QmCATWALK_GENESIS_001_VOID_RUNNER",
+    "animation_url": "ipfs://QmCATWALK_ANIM_001",
+    "external_url": "https://0-catwalk.vercel.app/genesis/001",
+    "attributes": [
+      { "trait_type": "Collection",     "value": "GENESIS — Season 01" },
+      { "trait_type": "Piece ID",       "value": "CTW-001" },
+      { "trait_type": "Name",           "value": "VOID RUNNER JACKET" },
+      { "trait_type": "Category",       "value": "Outerwear" },
+      { "trait_type": "Rarity Tier",    "value": "GENESIS" },
+      { "trait_type": "Material",       "value": "Thermweave Shell + Reactive Piping" },
+      { "trait_type": "Colorway",       "value": "Void Black / Acid Green" },
+      { "trait_type": "Wearable Type",  "value": "Full-Body Layer" },
+      { "trait_type": "ZERO Compatible","value": true },
+      { "trait_type": "Edition Size",   "value": 51 },
+      { "trait_type": "Wilder World",   "value": true },
+      { "trait_type": "Season",         "value": "01" },
+      { "trait_type": "Designer Agent", "value": "STITCH_001" }
+    ],
+    "price_wild": 420,
+    "royalty_bps": 750
+  },
+
+  "rarity_tiers": {
+    "GENESIS": {
+      "label": "GENESIS",
+      "description": "Founding drop. Highest rarity. Core lore pieces. Never restocked.",
+      "edition_size": 51,
+      "price_wild_range": [333, 777],
+      "perks": ["Founder badge", "DAO voting weight x3", "Physical prototype access", "Discord GENESIS role"],
+      "color_badge": "#FFD700"
+    },
+    "PROTOCOL": {
+      "label": "PROTOCOL",
+      "description": "Limited run. Community tier. Strong rarity with broader access.",
+      "edition_size": 333,
+      "price_wild_range": [111, 333],
+      "perks": ["DAO voting weight x1.5", "Early access future drops", "Discord PROTOCOL role"],
+      "color_badge": "#9D4EDD"
+    },
+    "STREET": {
+      "label": "STREET",
+      "description": "Open edition with time cap. Entry point to the 0://catwalk ecosystem.",
+      "edition_size": 1000,
+      "price_wild_range": [33, 111],
+      "perks": ["DAO voting weight x1", "Discord STREET role", "Future airdrop eligibility"],
+      "color_badge": "#39FF14"
+    }
+  },
+
+  "collection_pieces": [
+    { "id": "CTW-001", "name": "VOID RUNNER JACKET",    "category": "Outerwear",   "tier": "GENESIS"  },
+    { "id": "CTW-002", "name": "CHROME SKIN CHEST RIG", "category": "Armor",       "tier": "GENESIS"  },
+    { "id": "CTW-003", "name": "NULL MASK",             "category": "Head/Face",   "tier": "GENESIS"  },
+    { "id": "CTW-004", "name": "WIAMI GHOST BODYSUIT",  "category": "Full Body",   "tier": "GENESIS"  },
+    { "id": "CTW-005", "name": "PROTOCOL BOOTS",        "category": "Footwear",    "tier": "PROTOCOL" },
+    { "id": "CTW-006", "name": "SIGNAL VEIL HOOD",      "category": "Head/Face",   "tier": "PROTOCOL" },
+    { "id": "CTW-007", "name": "ACID WEAVE TROUSERS",   "category": "Bottoms",     "tier": "PROTOCOL" },
+    { "id": "CTW-008", "name": "GLITCH GAUNTLETS",      "category": "Hands/Arms",  "tier": "STREET"   },
+    { "id": "CTW-009", "name": "ZERO SHARD NECKLACE",   "category": "Accessory",   "tier": "STREET"   },
+    { "id": "CTW-010", "name": "CIPHER CLOAK",          "category": "Outerwear",   "tier": "GENESIS"  }
+  ],
+
+  "contract_config": {
+    "standard": "ERC-1155",
+    "chain": "Ethereum / ZERO Protocol L2",
+    "royalty_recipient": "0://catwalk Treasury",
+    "royalty_bps": 750,
+    "metadata_frozen_on_mint": true,
+    "ipfs_gateway": "https://ipfs.io/ipfs/"
+  }
+}
