@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0://catwalk — Cypherpunk Fashion House | Wilder World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #000000;
+      --signal: #00ff88;
+      --plasma: #ff2d6b;
+      --chrome: #c0c0c0;
+      --dim: #1a1a1a;
+      --text: #e0e0e0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: 'Space Mono', monospace; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,255,136,0.15);
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--signal);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links a { color: var(--chrome); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--signal); }
+    .nav-cta {
+      background: var(--signal); color: var(--void);
+      padding: 0.5rem 1.2rem; font-size: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700; letter-spacing: 0.05em;
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #00cc6a; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,255,136,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,45,107,0.06) 0%, transparent 60%);
+    }
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      color: var(--signal); text-transform: uppercase;
+      border: 1px solid rgba(0,255,136,0.3);
+      padding: 0.35rem 1rem; margin-bottom: 2rem;
+      display: inline-block;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 700; line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero-title .accent { color: var(--signal); }
+    .hero-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      color: var(--chrome); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 3rem;
+    }
+    .hero-desc {
+      max-width: 560px; font-size: 1.05rem;
+      line-height: 1.7; color: #a0a0a0;
+      margin-bottom: 3rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--signal); color: var(--void);
+      padding: 0.85rem 2rem; font-family: 'Space Mono', monospace;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #00cc6a; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--signal);
+      padding: 0.85rem 2rem; font-family: 'Space Mono', monospace;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid var(--signal); cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(0,255,136,0.08); transform: translateY(-2px); }
+
+    /* TICKER */
+    .ticker {
+      background: var(--dim); border-top: 1px solid rgba(0,255,136,0.2);
+      border-bottom: 1px solid rgba(0,255,136,0.2);
+      padding: 0.6rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      color: var(--signal);
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">0://catwalk</span>
+  <div class="nav-links">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#collection">Collection</a>
+    <a href="#operations">Operations</a>
+    <a href="#waitlist">Drop</a>
+  </div>
+  <a href="#waitlist"><button class="nav-cta">JOIN WAITLIST</button></a>
+</nav>
+
+<section id="hero">
+  <span class="hero-tag">⬡ Wilder World · WIAMI · ZERO Protocol</span>
+  <h1 class="hero-title">
+    <span class="accent">0://</span>CATWALK
+  </h1>
+  <p class="hero-sub">Cypherpunk Fashion House · Urban Armor · Digital Couture</p>
+  <p class="hero-desc">
+    Fashion forged at the intersection of code and concrete.
+    Wearable armor for the streets of WIAMI — where identity is encrypted
+    and style is resistance.
+  </p>
+  <div class="hero-btns">
+    <a href="#collection"><button class="btn-primary">VIEW GENESIS DROP</button></a>
+    <a href="#manifesto"><button class="btn-outline">READ MANIFESTO</button></a>
+  </div>
+</section>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    GENESIS COLLECTION · DROPPING SOON · WIAMI STREETS · ZERO PROTOCOL · CYPHERPUNK ARMOR · SIGNAL VEIL · NULL MASK · CHROME SKIN · PROTOCOL BOOTS · GHOST BODYSUIT · FASHION IS RESISTANCE · GENESIS COLLECTION · DROPPING SOON · WIAMI STREETS · ZERO PROTOCOL · CYPHERPUNK ARMOR · SIGNAL VEIL · NULL MASK · CHROME SKIN · PROTOCOL BOOTS · GHOST BODYSUIT · FASHION IS RESISTANCE ·&nbsp;
+  </span>
+</div>
+
+<!-- ═══ MANIFESTO ═══ -->
+<section id="manifesto" style="padding:7rem 2rem; background:#000;">
+  <div style="max-width:800px; margin:0 auto; text-align:center;">
+    <p style="font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.25em; color:#00ff88; text-transform:uppercase; margin-bottom:1.5rem;">// MANIFESTO</p>
+    <h2 style="font-size:clamp(1.8rem,5vw,3.2rem); font-weight:700; line-height:1.15; margin-bottom:2.5rem;">
+      Clothes are not decoration.<br/>
+      <span style="color:#00ff88;">They are signal.</span>
+    </h2>
+    <p style="font-size:1.05rem; line-height:1.9; color:#888; margin-bottom:1.5rem;">
+      In WIAMI, every citizen broadcasts an identity. 0://catwalk engineers that signal — 
+      fusing cypherpunk aesthetics, urban survivalism, and digital craftsmanship into 
+      wearables that exist on-chain and in-world.
+    </p>
+    <p style="font-size:1.05rem; line-height:1.9; color:#888; margin-bottom:1.5rem;">
+      We don't follow fashion cycles. We follow protocol upgrades. 
+      Each piece is a limited artifact — minted, worn, and carried across 
+      the metaverse with provenance intact.
+    </p>
+    <p style="font-family:'Space Mono',monospace; font-size:0.9rem; color:#00ff88; letter-spacing:0.1em; margin-top:2rem;">
+      ARMOR FOR THE ENCRYPTED SELF.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ GENESIS COLLECTION ═══ -->
+<section id="collection" style="padding:7rem 2rem; background:#0a0a0a;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p style="font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.25em; color:#00ff88; text-transform:uppercase; margin-bottom:0.8rem; text-align:center;">// GENESIS COLLECTION</p>
+    <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; text-align:center; margin-bottom:0.8rem;">Season Zero</h2>
+    <p style="text-align:center; color:#666; font-size:0.9rem; font-family:'Space Mono',monospace; margin-bottom:4rem; letter-spacing:0.1em;">6 PIECES · LIMITED MINT · WILDER WORLD NATIVE</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem;">
+
+      <!-- Item 1 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-001</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🥷</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">CHROME SKIN</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Full-body reflective armor suit. Nanofiber composite with embedded signal-dampening panels. WIAMI street-rated.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+      <!-- Item 2 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-002</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🎭</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">NULL MASK</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Facial encryption layer. Matte void-black polymer with reactive privacy mesh. Blocks biometric scans.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+      <!-- Item 3 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-003</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">👻</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">WIAMI GHOST</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Urban stealth bodysuit. Heat-dispersing panels, modular attachment points. Disappear in plain sight.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+      <!-- Item 4 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-004</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🥾</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">PROTOCOL BOOTS</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Ground-level armor. Reinforced carbon-print sole, magnetic ankle lock, terrain-adaptive sole matrix.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+      <!-- Item 5 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-005</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🧣</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">SIGNAL VEIL</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Woven frequency hood. Faraday-mesh inner lining, reactive dye exterior that shifts under UV and heat.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+      <!-- Item 6 -->
+      <div style="border:1px solid #1a1a1a; padding:2rem; background:#000; transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,136,0.4)'" onmouseout="this.style.borderColor='#1a1a1a'">
+        <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#00ff88; letter-spacing:0.2em; margin-bottom:1rem;">GEN-006</div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🎽</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">CHEST RIG Mk.I</h3>
+        <p style="color:#666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">Tactical modular vest. 8-point MOLLE system, encrypted pocket lining, matte void-ceramic plates.</p>
+        <span style="font-family:'Space Mono',monospace; font-size:0.75rem; color:#ff2d6b; border:1px solid rgba(255,45,107,0.3); padding:0.25rem 0.6rem;">COMING SOON</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ OPERATIONS ═══ -->
+<section id="operations" style="padding:7rem 2rem; background:#000;">
+  <div style="max-width:1000px; margin:0 auto;">
+    <p style="font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.25em; color:#00ff88; text-transform:uppercase; margin-bottom:0.8rem; text-align:center;">// AI OPERATIONS</p>
+    <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; text-align:center; margin-bottom:0.8rem;">Powered by Aura Agents</h2>
+    <p style="text-align:center; color:#666; font-size:0.9rem; font-family:'Space Mono',monospace; margin-bottom:4rem; letter-spacing:0.08em;">0://catwalk runs on a fleet of AI agents — currently being deployed</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem;">
+
+      <div style="border:1px solid #1a1a1a; padding:1.8rem; background:#0a0a0a;">
+        <div style="font-size:1.8rem; margin-bottom:1rem;">🎨</div>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:#00ff88;">Design Agent</h3>
+        <p style="color:#555; font-size:0.82rem; line-height:1.6;">Generates garment concepts, mood boards, and collection briefs using generative AI.</p>
+        <p style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#333; margin-top:1rem; letter-spacing:0.1em;">STATUS: DEPLOYING</p>
+      </div>
+
+      <div style="border:1px solid #1a1a1a; padding:1.8rem; background:#0a0a0a;">
+        <div style="font-size:1.8rem; margin-bottom:1rem;">📣</div>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:#00ff88;">Marketing Agent</h3>
+        <p style="color:#555; font-size:0.82rem; line-height:1.6;">Manages drop campaigns, community comms, and WIAMI presence across channels.</p>
+        <p style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#333; margin-top:1rem; letter-spacing:0.1em;">STATUS: DEPLOYING</p>
+      </div>
+
+      <div style="border:1px solid #1a1a1a; padding:1.8rem; background:#0a0a0a;">
+        <div style="font-size:1.8rem; margin-bottom:1rem;">⛓️</div>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:#00ff88;">Mint Agent</h3>
+        <p style="color:#555; font-size:0.82rem; line-height:1.6;">Handles on-chain minting, metadata generation, and ZERO Protocol integration.</p>
+        <p style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#333; margin-top:1rem; letter-spacing:0.1em;">STATUS: DEPLOYING</p>
+      </div>
+
+      <div style="border:1px solid #1a1a1a; padding:1.8rem; background:#0a0a0a;">
+        <div style="font-size:1.8rem; margin-bottom:1rem;">🛡️</div>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:#00ff88;">Lore Agent</h3>
+        <p style="color:#555; font-size:0.82rem; line-height:1.6;">Builds the 0://catwalk universe — narratives, piece backstories, WIAMI faction lore.</p>
+        <p style="font-family:'Space Mono',monospace; font-size:0.65rem; color:#333; margin-top:1rem; letter-spacing:0.1em;">STATUS: DEPLOYING</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WAITLIST ═══ -->
+<section id="waitlist" style="padding:7rem 2rem; background:#0a0a0a; border-top:1px solid #1a1a1a;">
+  <div style="max-width:600px; margin:0 auto; text-align:center;">
+    <p style="font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.25em; color:#ff2d6b; text-transform:uppercase; margin-bottom:1rem;">// GENESIS DROP</p>
+    <h2 style="font-size:clamp(1.8rem,5vw,3rem); font-weight:700; margin-bottom:1rem;">Be First In Line</h2>
+    <p style="color:#666; font-size:1rem; line-height:1.7; margin-bottom:3rem;">
+      The GENESIS COLLECTION drops exclusively in Wilder World.<br/>
+      Join the waitlist for early access, whitelist spots, and drop alerts.
+    </p>
+    <form id="waitlist-form" style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;" onsubmit="handleWaitlist(event)">
+      <input
+        type="email" id="email-input" placeholder="your@address.eth"
+        required
+        style="flex:1; min-width:260px; background:#000; border:1px solid #333; color:#e0e0e0;
+               padding:0.85rem 1.2rem; font-family:'Space Mono',monospace; font-size:0.85rem;
+               outline:none;"
+        onfocus="this.style.borderColor='#00ff88'" onblur="this.style.borderColor='#333'"
+      />
+      <button type="submit"
+        style="background:#00ff88; color:#000; padding:0.85rem 1.8rem;
+               font-family:'Space Mono',monospace; font-size:0.85rem; font-weight:700;
+               letter-spacing:0.08em; text-transform:uppercase; border:none; cursor:pointer;">
+        APPLY
+      </button>
+    </form>
+    <p id="waitlist-msg" style="margin-top:1.2rem; font-family:'Space Mono',monospace; font-size:0.8rem; color:#00ff88; display:none;">
+      ✓ SIGNAL RECEIVED — YOU'RE ON THE LIST
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="padding:3rem 2rem; background:#000; border-top:1px solid #1a1a1a;">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+    <span style="font-family:'Space Mono',monospace; font-size:0.95rem; color:#00ff88;">0://catwalk</span>
+    <p style="color:#333; font-size:0.8rem; font-family:'Space Mono',monospace; letter-spacing:0.08em;">
+      WILDER WORLD · WIAMI · ZERO PROTOCOL · WILD ECOSYSTEM
+    </p>
+    <p style="color:#333; font-size:0.75rem;">© 2025 0://catwalk. All pieces on-chain.</p>
+  </div>
+</footer>
+
+<script>
+  function handleWaitlist(e) {
+    e.preventDefault();
+    const msg = document.getElementById('waitlist-msg');
+    const form = document.getElementById('waitlist-form');
+    form.style.display = 'none';
+    msg.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
